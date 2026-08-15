@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RISC-V P Semantic Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <p class="eyebrow">RISC-V · Base P · Hauser v020</p>
+        <h1>Semantic Explorer</h1>
+      </div>
+      <form id="ask-form" class="ask">
+        <label class="sr-only" for="ask-input">Ask the specification</label>
+        <input
+          id="ask-input"
+          type="search"
+          placeholder="Ask in English: saturating 16-bit adds that write vxsat"
+          autocomplete="off"
+        />
+        <button type="submit">Ask</button>
+      </form>
+    </header>
+
+    <p id="answer" class="answer" hidden></p>
+    <div id="interpreted" class="chips" hidden></div>
+
+    <main class="workspace">
+      <aside class="panel filters">
+        <h2>Architectural filters</h2>
+        <label>
+          Name contains
+          <input id="f-text" type="search" placeholder="PADD, CLIP, ACC…" />
+        </label>
+        <label>
+          Operation
+          <select id="f-op">
+            <option value="">Any</option>
+          </select>
+        </label>
+        <label>
+          Element width
+          <select id="f-width">
+            <option value="">Any</option>
+            <option value="8">8-bit (byte)</option>
+            <option value="16">16-bit (half)</option>
+            <option value="32">32-bit (word)</option>
+          </select>
+        </label>
+        <label>
+          XLEN
+          <select id="f-xlen">
+            <option value="">Any</option>
+            <option value="both">RV32 and RV64</option>
+            <option value="RV32">RV32 only</option>
+            <option value="RV64">RV64 only</option>
+          </select>
+        </label>
+        <label>
+          Signedness
+          <select id="f-sign">
+            <option value="">Any</option>
+            <option value="signed">Signed</option>
+            <option value="unsigned">Unsigned</option>
+            <option value="mixed">Mixed (SU)</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Behavior</legend>
+          <label class="check"><input type="checkbox" id="f-sat" data-bool="saturating" /> Saturating</label>
+          <label class="check"><input type="checkbox" id="f-vxsat" data-bool="uses_vxsat" /> Writes vxsat</label>
+          <label class="check"><input type="checkbox" id="f-round" data-bool="rounding" /> Rounding</label>
+          <label class="check"><input type="checkbox" id="f-wide" data-bool="widening" /> Widening</label>
+          <label class="check"><input type="checkbox" id="f-narrow" data-bool="narrowing" /> Narrowing</label>
+          <label class="check"><input type="checkbox" id="f-acc" data-bool="accumulating" /> Accumulating</label>
+          <label class="check"><input type="checkbox" id="f-pair" data-bool="register_pair" /> Register pair</label>
+          <label class="check"><input type="checkbox" id="f-imm" data-bool="has_immediate" /> Immediate</label>
+          <label class="check"><input type="checkbox" id="f-q" data-bool="q_format" /> Q-format</label>
+          <label class="check"><input type="checkbox" id="f-avg" data-bool="averaging" /> Averaging</label>
+        </fieldset>
+        <p class="meta" id="stats"></p>
+        <button type="button" id="clear" class="ghost">Clear filters</button>
+      </aside>
+
+      <section class="panel results">
+        <div class="results-head">
+          <h2>Instructions</h2>
+          <p id="count"></p>
+        </div>
+        <ul id="list"></ul>
+      </section>
+
+      <section class="panel detail" id="detail">
+        <p class="placeholder">Select an instruction to inspect its extracted architectural properties and Sail semantics.</p>
+      </section>
+    </main>
+
+    <footer>
+      Extracted from John Hauser’s Base P Sail notes (2026 Mar 21, v020). Privilege: unprivileged. Exceptions: none (vxsat is a sticky CSR flag).
+    </footer>
+    <script src="/app.js"></script>
+  </body>
+</html>
